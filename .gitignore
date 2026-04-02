@@ -1,0 +1,19 @@
+# Compiled output
+bin/
+*.class
+
+# VS Code
+.vscode/
+
+# Java / IDE metadata
+.classpath
+.project
+.settings/
+.factorypath
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
