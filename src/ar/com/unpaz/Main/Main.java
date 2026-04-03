@@ -8,7 +8,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        List<Cliente> clientes = new ArrayList<>();
+        List<Cliente> listClientes = new ArrayList<>();
 
 
         // Menu loop
@@ -18,39 +18,71 @@ public class Main {
 
             switch (opcion) {
                 case "1":
-                    crearCliente(clientes, scanner);
+                    mostrarMenuCliente();
+                    String opcionCliente = scanner.nextLine();
+                    switch (opcionCliente) {
+                        case "1":
+                            crearCliente(listClientes, scanner);
+                            break;
+                        case "2":
+                            mostrarClientes(listClientes);
+                            break;
+                        case "3":
+                            buscarCliente(listClientes, scanner);
+                            break;
+                        case "4":
+                            editarCliente(listClientes, scanner);
+                            break;
+                        case "5":
+                            eliminarCliente(listClientes, scanner);
+                            break;
+                        case "6":
+                            break;
+                        default:
+                            System.out.println("Opción inválida. Por favor, intente nuevamente.");
+                    }
                     break;
                 case "2":
-                    mostrarClientes(clientes);
+                    mostrarMenuCuenta();
+                    String opcionCuenta = scanner.nextLine();
+                    switch (opcionCuenta) {
+                        case "1":
+                            crearCuentaParaCliente(listClientes, scanner);
+                            break;
+                        case "2":
+                            buscarCuenta(listClientes, scanner);
+                            break;
+                        case "3":
+                            editarCuenta(listClientes, scanner);
+                            break;
+                        case "4":
+                            eliminarCuenta(listClientes, scanner);
+                            break;
+                        case "5":
+                            break;
+                        default:
+                            System.out.println("Opción inválida. Por favor, intente nuevamente.");
+                    }
                     break;
                 case "3":
-                    buscarCliente(clientes, scanner);
-                    break;
-                case "4":
-                    crearCuentaParaCliente(clientes, scanner);
-                    break;
-                case "5":
-                    buscarCuenta(clientes, scanner);
-                    break;
-                case "6":
                     System.out.println("Saliendo del sistema. ¡Hasta luego!");
                     scanner.close();
                     return;
                 default:
-                    System.out.println("Opción no válida. Por favor, ingrese una opción del 1 al 6.");
+                    System.out.println("Opción inválida. Por favor, intente nuevamente.");
             }
         }
         
         
     }
 
-    private static void crearCliente(List<Cliente> clientes, Scanner scanner) {
+    private static void crearCliente(List<Cliente> listClientes, Scanner scanner) {
         System.out.println("-----Creacion de cliente-----");
         String nroCliente = "";
         while (true) {
             System.out.println("Ingrese el numero de cliente:");
             nroCliente = scanner.nextLine();
-            if (verificarNumeroCliente(clientes, nroCliente)) {
+            if (verificarNumeroCliente(listClientes, nroCliente)) {
                 break;
             }
         }
@@ -66,14 +98,14 @@ public class Main {
         // creo el cliente con una cuenta vacia, luego le asigno la cuenta creada
         Cliente cliente = new Cliente(nroCliente, nombre, apellido, dni, contacto);
         // le tengo que pasar una lista para verificar internamente que el numero de cuenta no se repita, y el cliente para mostrar su nombre al crear la cuenta
-        Cuenta cuenta = crearCuenta(scanner, cliente, clientes);
+        Cuenta cuenta = crearCuenta(scanner, cliente, listClientes);
         cliente.addCuenta(cuenta);
-        clientes.add(cliente);
+        listClientes.add(cliente);
         System.out.println("Cliente creado con exito.");
     } //esto me retorna un objeto cliente
 
     private static Contacto crearContacto(Scanner scanner){
-        System.out.println("-----Creacion de contacto-----");
+        System.out.println("-----Ingrese los datos de Contacto-----");
         System.out.println("Ingrese la provincia:");
         String provincia = scanner.nextLine();
         System.out.println("Ingrese la ciudad:");
@@ -116,16 +148,127 @@ public class Main {
     System.out.println("========================================");
 
     System.out.println("Seleccione una opción:\n");
-
+    System.out.println("  1) Menu de clientes");
+    System.out.println("  2) Menu de cuentas");
+    System.out.println("  3) Salir");
+    System.out.println("\n----------------------------------------");
+/** 
     System.out.println("  1) Crear cliente");
     System.out.println("  2) Mostrar clientes");
     System.out.println("  3) Buscar cliente por N° de cliente");
     System.out.println("  4) Crear cuenta para un cliente");
     System.out.println("  5) Buscar cuenta por N° de cuenta");
     System.out.println("  6) Salir");
+*/
+    System.out.println("\n----------------------------------------");
+    System.out.print("Opción elegida: ");
+    }
+
+    private static void mostrarMenuCliente() {
+    System.out.println("========================================");
+    System.out.println("   MENÚ DE CLIENTES");
+    System.out.println("========================================");
+    //logica de un crud
+    System.out.println("Seleccione una opción:\n");
+    System.out.println("  1) Crear cliente"); // ya esta
+    System.out.println("  2) Mostrar clientes"); // ya esta
+    System.out.println("  3) Buscar cliente por N° de cliente"); // ya esta
+    System.out.println("  4) Editar cliente"); // ya esta
+    System.out.println("  5) Eliminar cliente"); // ya esta
+    System.out.println("  6) Volver al menú principal");
 
     System.out.println("\n----------------------------------------");
     System.out.print("Opción elegida: ");
+    }
+
+
+    private static void mostrarMenuCuenta() {
+    System.out.println("========================================");
+    System.out.println("   MENÚ DE CUENTAS");
+    System.out.println("========================================");
+    System.out.println("Seleccione una opción:\n");
+    System.out.println("  1) Crear cuenta para un cliente"); // ya esta
+    System.out.println("  2) Buscar cuenta por N° de cuenta"); // ya esta
+    System.out.println("  3) Editar cuenta"); // ya esta
+    System.out.println("  4) Eliminar cuenta"); // ya esta
+    System.out.println("  5) Volver al menú principal");
+    System.out.println("\n----------------------------------------");
+    System.out.print("Opción elegida: ");
+    }
+
+
+    private static void eliminarCuenta(List<Cliente> clientes, Scanner scanner) {
+        System.out.println("Ingrese el numero de cuenta a eliminar: ");
+        String numeroDado = scanner.nextLine();
+        for (Cliente cliente : clientes) {
+            for (Cuenta cuenta : cliente.getCuentas()) {
+                if (cuenta.getNumeroCuenta().equals(numeroDado)) {
+                    cliente.getCuentas().remove(cuenta);
+                    System.out.println("Cuenta eliminada con exito.");
+                    return;
+                }
+            }
+        }
+        System.out.println("Cuenta no encontrada.");
+    }
+
+    private static void editarCuenta(List<Cliente> clientes, Scanner scanner) {
+        System.out.println("Ingrese el numero de cuenta a editar: ");
+        String numeroDado = scanner.nextLine();
+        for (Cliente cliente : clientes) {
+            for (Cuenta cuenta : cliente.getCuentas()) {
+                if (cuenta.getNumeroCuenta().equals(numeroDado)) {
+                    System.out.println("Cuenta encontrada. Ingrese los nuevos datos:");
+                    System.out.println("Ingrese el nuevo saldo de la cuenta:");
+                    double saldo = Double.parseDouble(scanner.nextLine());
+                    // actualizo los datos de la cuenta
+                    cuenta.setSaldo(saldo);
+                    System.out.println("Cuenta actualizada con exito.");
+                    return;
+                }
+            }
+        }
+        System.out.println("Cuenta no encontrada.");
+    }
+
+
+    private static void eliminarCliente(List<Cliente> clientes, Scanner scanner) {
+        System.out.println("Ingrese el numero de cliente a eliminar: ");
+        String numeroDado = scanner.nextLine();
+        for (Cliente cliente : clientes) {
+            if (cliente.getNroCliente().equals(numeroDado)) {
+                clientes.remove(cliente);
+                System.out.println("Cliente eliminado con exito.");
+                return;
+            }
+        }
+        System.out.println("Cliente no encontrado.");
+    }
+
+    private static void editarCliente(List<Cliente> clientes, Scanner scanner) {
+        System.out.println("Ingrese el numero de cliente a editar: ");
+        String numeroDado = scanner.nextLine();
+        for (Cliente cliente : clientes) {
+            if (cliente.getNroCliente().equals(numeroDado)) {
+                System.out.println("Cliente encontrado. Ingrese los nuevos datos:");
+                System.out.println("Ingrese el nuevo nombre del cliente:");
+                String nombre = scanner.nextLine();
+                System.out.println("Ingrese el nuevo apellido del cliente:");
+                String apellido = scanner.nextLine();
+                System.out.println("Ingrese el nuevo DNI del cliente:");
+                String dni = scanner.nextLine();
+                // creo el contacto
+                Contacto contacto = crearContacto(scanner);
+                // actualizo los datos del cliente
+                cliente.setNombre(nombre);
+                cliente.setApellido(apellido);
+                cliente.setDni(dni);
+                cliente.setContacto(contacto);
+                System.out.println("Cliente actualizado con exito.");
+                return;
+            }
+        }
+        System.out.println("Cliente no encontrado.");
     }
 
     private static Cuenta buscarCuenta(List<Cliente> clientes, Scanner scanner) {
@@ -146,10 +289,10 @@ public class Main {
         return null;
     }
 
-    private static void crearCuentaParaCliente(List<Cliente> clientes, Scanner sacaner) {
-        Cliente cliente = buscarCliente(clientes, sacaner);
+    private static void crearCuentaParaCliente(List<Cliente> clientes, Scanner scanner) {
+        Cliente cliente = buscarCliente(clientes, scanner);
         if (cliente != null) {
-            Cuenta cuenta = crearCuenta(sacaner, cliente, clientes);
+            Cuenta cuenta = crearCuenta(scanner, cliente, clientes);
             cliente.addCuenta(cuenta);
             return;
 
